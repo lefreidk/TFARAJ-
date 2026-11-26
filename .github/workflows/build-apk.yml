@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="حمّل تطبيق TFARAJ واكتشف عالمك السينمائي من الأفلام والمسلسلات والأنمي في مكان واحد.">
+  <title>TFARAJ — عالمك السينمائي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0f;
+      --surface: #11131b;
+      --surface-2: #171a24;
+      --text: #f7f7fb;
+      --muted: #9a9eae;
+      --accent: #ed4056;
+      --accent-2: #ff6476;
+      --line: rgba(255,255,255,.09);
+      --radius: 22px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 85% 5%, rgba(237,64,86,.13), transparent 32rem),
+        radial-gradient(ellipse at 5% 42%, rgba(74,85,130,.10), transparent 30rem),
+        var(--bg);
+      font-family: "Tajawal", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .page-shell { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: 1.5px; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .brand span { font-size: 1.15rem; }
+    .top-link {
+      color: #d9dbe4; font-size: .95rem; font-weight: 700;
+      padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px;
+      transition: border-color .2s, background .2s;
+    }
+    .top-link:hover { border-color: rgba(237,64,86,.6); background: rgba(237,64,86,.08); }
+    .hero {
+      display: grid; grid-template-columns: 1.05fr .95fr; align-items: center;
+      gap: clamp(35px, 7vw, 90px); padding: 76px 0 82px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: #ff8794;
+      background: rgba(237,64,86,.10); border: 1px solid rgba(237,64,86,.22);
+      border-radius: 999px; padding: 7px 13px; font-size: .88rem; font-weight: 700;
+    }
+    .eyebrow i { font-size: .75rem; }
+    h1 { margin: 20px 0 4px; font-size: clamp(3.2rem, 8vw, 6.3rem); line-height: .98; letter-spacing: 2px; font-weight: 900; }
+    .arabic-title { color: var(--accent-2); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 800; margin: 13px 0 20px; }
+    .hero-copy { max-width: 570px; color: #b7bac7; font-size: clamp(1.05rem, 1.7vw, 1.2rem); margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
+    .download-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 58px; padding: 0 25px; border-radius: 15px;
+      color: white; font-size: 1.08rem; font-weight: 800;
+      background: linear-gradient(120deg, #ed4056, #c92e4b);
+      box-shadow: 0 12px 35px rgba(237,64,86,.22);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+    .download-btn:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 16px 38px rgba(237,64,86,.3); }
+    .download-btn i { font-size: 1.25rem; }
+    .version-note { color: #85899a; font-size: .88rem; }
+    .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; min-height: 430px; }
+    .visual-glow {
+      position: absolute; width: min(82%, 390px); aspect-ratio: 1;
+      border-radius: 50%; background: rgba(237,64,86,.13); filter: blur(65px);
+    }
+    .device-frame {
+      position: relative; width: min(76%, 285px); padding: 9px;
+      border-radius: 35px; background: linear-gradient(145deg, #555968, #171923 28%, #08090d 75%);
+      border: 1px solid rgba(255,255,255,.2);
+      box-shadow: 0 35px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.7);
+      transform: rotate(-5deg);
+    }
+    .device-frame img { display: block; width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 27px; background: #171923; }
+    .device-notch { position: absolute; z-index: 2; top: 13px; left: 50%; transform: translateX(-50%); width: 31%; height: 17px; border-radius: 0 0 12px 12px; background: #08090d; }
+    .floating-label {
+      position: absolute; z-index: 3; bottom: 45px; right: 0;
+      display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+      border: 1px solid var(--line); border-radius: 15px;
+      background: rgba(22,24,34,.88); backdrop-filter: blur(14px);
+      box-shadow: 0 12px 35px rgba(0,0,0,.25); font-size: .9rem; font-weight: 700;
+    }
+    .floating-label i { color: #ff6679; font-size: 1.15rem; }
+    .section { padding: 34px 0 76px; }
+    .section-heading { text-align: center; margin-bottom: 28px; }
+    .section-heading h2 { font-size: clamp(1.7rem, 4vw, 2.35rem); margin: 0 0 7px; font-weight: 900; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .features {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .feature {
+      min-height: 158px; padding: 23px; border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      border: 1px solid var(--line); transition: transform .2s, border-color .2s, background .2s;
+    }
+    .feature:hover { transform: translateY(-4px); border-color: rgba(237,64,86,.35); background: rgba(255,255,255,.06); }
+    .feature-icon {
+      width: 43px; height: 43px; display: grid; place-items: center;
+      color: #ff7585; background: rgba(237,64,86,.12); border-radius: 13px;
+      font-size: 1.1rem; margin-bottom: 14px;
+    }
+    .feature h3 { font-size: 1.08rem; margin: 0 0 5px; font-weight: 800; }
+    .feature p { color: var(--muted); font-size: .92rem; margin: 0; line-height: 1.6; }
+    .showcase { padding: 10px 0 82px; }
+    .gallery {
+      position: relative; max-width: 780px; margin: auto; padding: 13px;
+      border: 1px solid var(--line); border-radius: 27px;
+      background: rgba(255,255,255,.035); box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+    .slides { position: relative; overflow: hidden; border-radius: 18px; touch-action: pan-y; }
+    .slide { display: none; }
+    .slide.active { display: block; }
+    .slide img { display: block; width: 100%; max-height: 590px; aspect-ratio: 16/9; object-fit: contain; background: #08090d; }
+    .gallery-controls { display: flex; justify-content: center; align-items: center; gap: 15px; padding: 14px 0 2px; }
+    .gallery-arrow {
+      width: 39px; height: 39px; display: grid; place-items: center; border-radius: 50%;
+      color: white; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .gallery-arrow:hover { background: var(--accent); border-color: var(--accent); }
+    .dots { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 7px; height: 7px; border: 0; border-radius: 99px; background: #555968; cursor: pointer; padding: 0; transition: width .2s, background .2s; }
+    .dot.active { width: 22px; background: var(--accent); }
+    .final-cta {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 30px clamp(22px, 5vw, 48px); border-radius: 25px;
+      border: 1px solid rgba(237,64,86,.22);
+      background: linear-gradient(110deg, rgba(237,64,86,.14), rgba(255,255,255,.025));
+    }
+    .final-cta h2 { margin: 0 0 4px; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+    .final-cta p { margin: 0; color: var(--muted); }
+    footer { margin-top: 75px; padding: 25px 0 30px; border-top: 1px solid var(--line); color: #777c8d; text-align: center; font-size: .9rem; }
+    footer strong { color: #ff7182; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 15px);
+      opacity: 0; pointer-events: none; padding: 11px 17px; border-radius: 12px;
+      background: #202330; border: 1px solid var(--line); color: white; z-index: 10;
+      transition: opacity .2s, transform .2s; font-size: .9rem;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 55px 0 60px; gap: 25px; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { min-height: 370px; }
+      .device-frame { width: min(58%, 240px); }
+      .floating-label { right: 4%; bottom: 25px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .final-cta { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 460px) {
+      .page-shell { width: min(100% - 28px, var(--max)); }
+      .topbar { padding: 16px 0; }
+      .brand img { width: 35px; height: 35px; }
+      .top-link { font-size: .82rem; padding: 7px 11px; }
+      .hero { padding-top: 43px; }
+      .hero-visual { min-height: 325px; }
+      .device-frame { width: 61%; }
+      .features { gap: 10px; }
+      .feature { padding: 17px 14px; min-height: 150px; }
+      .feature h3 { font-size: .98rem; }
+      .feature p { font-size: .83rem; }
+      .slide img { aspect-ratio: 4/5; }
+      .download-btn { width: 100%; }
+      .version-note { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-shell topbar">
+    <a class="brand" href="#" aria-label="TFARAJ الصفحة الرئيسية">
+      <img src="Logo.png" alt="">
+      <span>TFARAJ</span>
+    </a>
+    <a class="top-link" href="#screenshots">استكشف التطبيق <i class="fa-solid fa-arrow-left"></i></a>
+  </header>
+
+  <main>
+    <section class="page-shell hero">
+      <div class="hero-content">
+        <span class="eyebrow"><i class="fa-solid fa-circle-play"></i> ترفيهك في مكان واحد</span>
+        <h1>TFARAJ</h1>
+        <p class="arabic-title">تَفَرَّجْ بلا حدود</p>
+        <p class="hero-copy">عالمك السينمائي في جيبك. اكتشف مجموعة من الأفلام والمسلسلات والأنمي، وتابع ما تحب من تجربة مشاهدة مصممة لتكون سهلة ومريحة.</p>
+        <div class="hero-actions">
+          <a class="download-btn" href="TFARAJ.apk" download>
+            <i class="fa-brands fa-android"></i>
+            <span>تحميل التطبيق APK</span>
+          </a>
+          <span class="version-note">متوفر لأجهزة Android</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="معاينة تطبيق TFARAJ">
+        <div class="visual-glow"></div>
+        <div class="device-frame">
+          <span class="device-notch"></span>
+          <img src="Screenshot1.jpg" alt="واجهة تطبيق TFARAJ" onerror="this.style.display='none'">
+        </div>
+        <div class="floating-label"><i class="fa-solid fa-film"></i><span>ليلتك، قصتك.</span></div>
+      </div>
+    </section>
+
+    <section class="page-shell section" aria-labelledby="features-title">
+      <div class="section-heading">
+        <h2 id="features-title">كل ما تحبه، أقرب إليك</h2>
+        <p>تجربة ترفيهية بسيطة تجمع أهم ما تحتاجه.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-clapperboard"></i></div>
+          <h3>محتوى متنوع</h3>
+          <p>تصفح الأفلام والمسلسلات والأنمي من مكان واحد.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-display"></i></div>
+          <h3>جودة مشاهدة</h3>
+          <p>اختر الجودة المناسبة لجهازك واتصال الإنترنت.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-closed-captioning"></i></div>
+          <h3>ترجمات متعددة</h3>
+          <p>تابع أعمالك مع خيارات الترجمة المتاحة للمحتوى.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-heart"></i></div>
+          <h3>قائمة المفضلة</h3>
+          <p>احتفظ بالأعمال التي تريد الرجوع إليها لاحقاً.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+          <h3>محتوى يتجدد</h3>
+          <p>تابع الإضافات والتحديثات الجديدة داخل التطبيق.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <h3>واجهة سهلة</h3>
+          <p>تنقل واضح وتجربة استخدام مريحة على هاتفك.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-shell showcase" id="screenshots">
+      <div class="section-heading">
+        <h2>ألقِ نظرة من الداخل</h2>
+        <p>بعض اللقطات من تجربة TFARAJ.</p>
+      </div>
+      <div class="gallery">
+        <div class="slides" id="slides">
+          <div class="slide active"><img src="Screenshot1.jpg" alt="لقطة شاشة من TFARAJ — 1"></div>
+          <div class="slide"><img src="Screenshot2.jpg" alt="لقطة شاشة من TFARAJ — 2"></div>
+          <div class="slide"><img src="Screenshot3.jpg" alt="لقطة شاشة من TFARAJ — 3"></div>
+        </div>
+        <div class="gallery-controls">
+          <button class="gallery-arrow" id="prev" type="button" aria-label="الصورة السابقة"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="dots" aria-label="اختيار الصورة">
+            <button class="dot active" type="button" aria-label="الصورة 1"></button>
+            <button class="dot" type="button" aria-label="الصورة 2"></button>
+            <button class="dot" type="button" aria-label="الصورة 3"></button>
+          </div>
+          <button class="gallery-arrow" id="next" type="button" aria-label="الصورة التالية"><i class="fa-solid fa-chevron-left"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-shell">
+      <div class="final-cta">
+        <div>
+          <h2>جاهز تبدأ المشاهدة؟</h2>
+          <p>حمّل TFARAJ وثبّته على جهاز Android.</p>
+        </div>
+        <a class="download-btn" href="TFARAJ.apk" download><i class="fa-solid fa-download"></i><span>تحميل TFARAJ</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page-shell">برمجة وتصميم <strong>Lefreid Khalil</strong> · TFARAJ © <span id="year"></span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const dots = [...document.querySelectorAll('.dot')];
+      const previous = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const stage = document.getElementById('slides');
+      let active = 0;
+      let touchStartX = 0;
+
+      function showSlide(index) {
+        active = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === active));
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === active);
+          dot.setAttribute('aria-current', i === active ? 'true' : 'false');
+        });
+      }
+
+      previous.addEventListener('click', () => showSlide(active - 1));
+      next.addEventListener('click', () => showSlide(active + 1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+
+      stage.addEventListener('touchstart', event => {
+        touchStartX = event.changedTouches[0].screenX;
+      }, { passive: true });
+      stage.addEventListener('touchend', event => {
+        const delta = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(delta) > 45) showSlide(active + (delta > 0 ? 1 : -1));
+      }, { passive: true });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      document.querySelectorAll('a[download]').forEach(link => {
+        link.addEventListener('click', () => {
+          const toast = document.getElementById('toast');
+          toast.textContent = 'بدأ تحميل التطبيق…';
+          toast.classList.add('show');
+          window.setTimeout(() => toast.classList.remove('show'), 2600);
+        });
+      });
+
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
