@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tfaraj_bg">#0a0a0f</color>
+    <color name="tfaraj_accent">#e53935</color>
+    <color name="tfaraj_white">#FFFFFFFF</color>
+</resources>
